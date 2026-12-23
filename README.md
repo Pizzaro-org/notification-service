@@ -7,3 +7,4 @@
 - GET /health и /ready показывают состояние процесса без проверки внешнего почтового сервера.
 
 Запуск после настройки окружения — `go run ./cmd/api`. Сборка — `docker build -t pizzaro/notification-service:local .`.
+Задайте SERVICE_TOKEN, EMAIL_HOST, EMAIL_PORT, EMAIL_USER (адрес отправителя) и EMAIL_PASS. Порт 465 использует TLS сразу, остальные требуют STARTTLS и SMTP AUTH PLAIN.

@@ -1,6 +1,7 @@
 package main
 
 import (
+	"github.com/Pizzaro-org/notification-service/internal/mailer"
 	"github.com/Pizzaro-org/notification-service/internal/server"
 	"log"
 	"net/http"
@@ -12,6 +13,9 @@ func main() {
 	token := os.Getenv("SERVICE_TOKEN")
 	if token == "" {
 		log.Fatal("SERVICE_TOKEN required")
+	}
+	if _, err := mailer.FromEnv(); err != nil {
+		log.Fatal(err)
 	}
 	api := http.NewServeMux()
 	probes := http.NewServeMux()
