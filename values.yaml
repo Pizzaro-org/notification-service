@@ -1,4 +1,4 @@
-image: pizzaro/notification-service:18c65737f113
+image: ghcr.io/pizzaro-org/notification-service:sha-e943be632515e1e5d22f54023d15b0e93659a226
 secretName: app-notification-service
 env:
   - name: SSL_CERT_FILE
