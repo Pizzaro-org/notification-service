@@ -1,0 +1,13 @@
+image: pizzaro/notification-service:18c65737f113
+secretName: app-notification-service
+env:
+  - name: SSL_CERT_FILE
+    value: /certs/ca.crt
+extraVolumeMounts:
+  - name: mail-ca
+    mountPath: /certs
+    readOnly: true
+extraVolumes:
+  - name: mail-ca
+    configMap:
+      name: mailpit-ca
